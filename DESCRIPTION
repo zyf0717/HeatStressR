@@ -19,7 +19,7 @@ Description: Calculates heat-stress indices from meteorological observations
     processing, and optional parallel execution for the Liljegren method.
     It is an independently maintained fork of 'HeatStress'; its Liljegren
     implementation is not a bitwise-compatible port of the original program.
-License: GPL-3
+License: MIT + file LICENSE
 URL: https://github.com/zyf0717/HeatStressR
 BugReports: https://github.com/zyf0717/HeatStressR/issues
 Depends: R (>= 4.1.0)

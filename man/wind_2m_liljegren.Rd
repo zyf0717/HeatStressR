@@ -93,6 +93,13 @@ original uses \code{float}, so agreement is to floating-point tolerance, not
 bitwise. Conversion does not resolve exposure representativeness,
 terrain or building effects, or time-averaging mismatches.
 }
+\section{Attribution}{
+
+This product includes software produced by UChicago Argonne, LLC
+under Contract No. DE-AC02-06CH11357 with the Department of Energy.
+See the installed \file{COPYRIGHTS} file for the original license.
+}
+
 \examples{
 # 10 m rural daytime wind, mid-range radiation.
 wind_2m_liljegren(4, from_height_m = 10, solar_w_m2 = 500,

@@ -156,6 +156,8 @@ wind_at_height <- function(wind, from_height_m, to_height_m = 2, method,
   values
 }
 
+# R translation and modifications by Yifei Zheng (HeatStressR), 2026.
+# Original copyright and license: inst/COPYRIGHTS (installed as COPYRIGHTS).
 # Original Liljegren v1.1 SRDT tables, transcribed verbatim from stab_srdt()
 # and est_wind_speed() in the retained wbgt.c.original (EPA-454/R-99-005,
 # 2000, section 6.2.5). Rows are wind-speed classes (day: i = 0..4 for
@@ -276,6 +278,10 @@ wind_at_height <- function(wind, from_height_m, to_height_m = 2, method,
 #' original uses `float`, so agreement is to floating-point tolerance, not
 #' bitwise. Conversion does not resolve exposure representativeness,
 #' terrain or building effects, or time-averaging mismatches.
+#' @section Attribution:
+#' This product includes software produced by UChicago Argonne, LLC
+#' under Contract No. DE-AC02-06CH11357 with the Department of Energy.
+#' See the installed \file{COPYRIGHTS} file for the original license.
 #' @references
 #' Liljegren, J. C., Carhart, R. A., Lawday, P., Tschopp, S. and Sharp, R.
 #' (2008). "Modeling the Wet Bulb Globe Temperature Using Standard

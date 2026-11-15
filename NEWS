@@ -2,6 +2,9 @@
 
 ## 3.1.0 — unreleased
 
+* Changed the package license from GPL-3 to MIT, following upstream HeatStress's
+  November 2026 license change. Original author attribution and applicable
+  third-party notices are retained.
 * Added `wind_at_height()`, an explicit standalone wind-height conversion
   utility (power law and neutral log-law), as preprocessing upstream of all
   heat-stress methods. No implicit conversion or inference of input wind
@@ -37,7 +40,8 @@
 * Isolated all deprecated 2.x endpoints and legacy argument translations in
   R/compat-v2.R, with once-per-session warnings and a v4 removal manifest.
 * Removed attach-time networking, duplicate master metadata and assertthat.
-  Minimum supported R is now 4.1. Historical author and GPL-3 notices remain.
+  Minimum supported R is now 4.1. Historical author and GPL-3 notices were
+  retained in that release.
 * Added a v3 migration guide, independent reference fixtures, boundary/input
   matrices, deprecation/core-independence checks and canonical benchmarks.
 
