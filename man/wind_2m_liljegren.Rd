@@ -7,10 +7,10 @@
 wind_2m_liljegren(
   wind,
   from_height_m,
-  solar_w_m2,
-  daytime,
-  delta_t_10m_2m_c,
-  urban,
+  solar_w_m2 = NA_real_,
+  daytime = NA,
+  delta_t_10m_2m_c = NA_real_,
+  urban = NA,
   diagnostics = FALSE
 )
 }
@@ -20,27 +20,22 @@ values are invalid. The stability class uses this original-height
 value.}
 
 \item{from_height_m}{Measurement height of \code{wind} in metres. Must be
-positive. Rows already at 2 m pass through unchanged and do not require
-any stability inputs. (The original C left its estimated-speed output
-undefined at 2 m; this function never reproduces that defect.)}
+positive. Rows already at 2 m pass through unchanged with all stability
+inputs optional.}
 
 \item{solar_w_m2}{Solar irradiance in W/m2, used only for daytime rows
-to select the radiation class (>= 925, >= 675, >= 175, < 175). Must be
-finite and non-negative where required; may be \code{NA} on nighttime and
-at-height-2 rows.}
+to select the radiation class (>= 925, >= 675, >= 175, < 175). Daytime
+estimates require finite, non-negative irradiance.}
 
-\item{daytime}{Logical (or 0/1 numeric) flag from solar geometry, not
-from whether irradiance is positive. Required on every estimated row;
-never defaulted.}
+\item{daytime}{Logical (or 0/1 numeric) flag determined from solar geometry.
+Required on every estimated row.}
 
 \item{delta_t_10m_2m_c}{Vertical temperature difference (10 m minus 2 m)
 in degrees C, used only for nighttime rows with wind below 2.5 m/s,
-where its sign selects the inversion class. Required exactly where it
-affects the class; may be \code{NA} elsewhere. No default sign is invented.}
+where its sign selects the inversion class.}
 
 \item{urban}{Logical (or 0/1 numeric) land-use flag selecting the urban
-versus rural exponent table. Required on every estimated row; no
-land-use class is assumed.}
+versus rural exponent table. Required on every estimated row.}
 
 \item{diagnostics}{Single logical. If \code{TRUE}, return row-aligned
 metadata instead of a bare vector.}
@@ -48,8 +43,9 @@ metadata instead of a bare vector.}
 \value{
 Numeric wind speed in m/s at 2 m. Scalars expand and equal-length
 vectors are processed row-wise; \code{numeric(0)} is preserved; \code{NA} inputs
-propagate silently. Rows missing a required conditional input are \code{NA}
-without warning; physically invalid rows (negative wind, non-positive
+propagate silently. Omitted stability inputs default to \code{NA}. Estimates
+with missing required inputs return \code{NA} without warning.
+Physically invalid rows (negative wind, non-positive
 or non-finite height, negative or non-finite required radiation,
 non-finite required temperature difference) become \code{NA} with a summary
 warning. With \code{diagnostics = TRUE}, a data frame with \code{wind_2m} plus
@@ -103,19 +99,18 @@ See the installed \file{COPYRIGHTS} file for the original license.
 \examples{
 # 10 m rural daytime wind, mid-range radiation.
 wind_2m_liljegren(4, from_height_m = 10, solar_w_m2 = 500,
-  daytime = TRUE, delta_t_10m_2m_c = NA_real_, urban = FALSE)
+  daytime = TRUE, urban = FALSE)
 
 # Nighttime with a surface inversion (delta_t > 0 means stable).
-wind_2m_liljegren(1.5, from_height_m = 10, solar_w_m2 = 0,
+wind_2m_liljegren(1.5, from_height_m = 10,
   daytime = FALSE, delta_t_10m_2m_c = 2, urban = FALSE)
 
 # Wind already at 2 m passes through without stability inputs.
-wind_2m_liljegren(3.5, from_height_m = 2, solar_w_m2 = NA_real_,
-  daytime = NA, delta_t_10m_2m_c = NA_real_, urban = NA)
+wind_2m_liljegren(3.5, from_height_m = 2)
 
 # Row-aligned metadata.
-wind_2m_liljegren(c(4, 0.05), c(10, 10), c(500, 500), c(TRUE, TRUE),
-  NA_real_, FALSE, diagnostics = TRUE)
+wind_2m_liljegren(c(4, 0.05), from_height_m = 10, solar_w_m2 = 500,
+  daytime = TRUE, urban = FALSE, diagnostics = TRUE)
 }
 \references{
 Liljegren, J. C., Carhart, R. A., Lawday, P., Tschopp, S. and Sharp, R.

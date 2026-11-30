@@ -80,7 +80,9 @@ test_that("malformed shapes and missing method parameters are call errors", {
     exponent = 0.143), "vector")
   expect_error(wind_at_height(4, 10, 2, method = "power"), "exponent")
   expect_error(wind_at_height(4, 10, 2, method = "neutral_log"), "roughness")
-  expect_error(wind_at_height(4, 10, 2), "arg")
+  expect_error(wind_at_height(4, 10, 2), "'method' must be supplied explicitly")
+  expect_error(wind_at_height(4, 10, 2, method = NULL, exponent = 0.143),
+    "'method' must be supplied explicitly")
   expect_error(wind_at_height(4, 10, 2, method = "log"), "should be one of")
   expect_error(wind_at_height(4, 10, 2, method = "neutral_log",
     roughness_length_m = numeric(0)), "numeric vector")
@@ -197,8 +199,7 @@ test_that("class uses the original-height wind before conversion", {
 })
 
 test_that("wind at 2 m passes through without stability inputs", {
-  expect_silent(wind_2m_liljegren(3.5, 2, NA_real_, NA, NA_real_, NA))
-  expect_equal(wind_2m_liljegren(c(0, 3.5, NA_real_), 2, NA_real_, NA, NA_real_, NA),
+  expect_equal(wind_2m_liljegren(c(0, 3.5, NA_real_), from_height_m = 2),
     c(0, 3.5, NA_real_))
   # No floor, no exponent, even where the estimator would otherwise clamp.
   expect_equal(wind_2m_liljegren(0.01, 2, NA_real_, NA, NA_real_, NA), 0.01)
@@ -220,9 +221,11 @@ test_that("calm floor 0.13 m/s applies only in this estimator", {
 
 test_that("conditional inputs: only the mathematically relevant ones are required", {
   # Daytime rows never need delta_t.
-  expect_silent(wind_2m_liljegren(4, 10, 500, TRUE, NA_real_, FALSE))
+  expect_equal(wind_2m_liljegren(4, 10, 500, daytime = TRUE, urban = FALSE),
+    4 * (2 / 10)^0.10)
   # Nighttime rows never need radiation, even invalid radiation is ignored.
-  expect_silent(wind_2m_liljegren(4, 10, NA_real_, FALSE, 1, FALSE))
+  expect_equal(wind_2m_liljegren(1.5, 10, daytime = FALSE,
+    delta_t_10m_2m_c = 1, urban = FALSE), 1.5 * (2 / 10)^0.55)
   expect_silent(wind_2m_liljegren(4, 10, -99, FALSE, 1, FALSE))
   # Nighttime at or above 2.5 m/s: class is 4 regardless of delta_t sign.
   expect_silent(wind_2m_liljegren(3, 10, 0, FALSE, NA_real_, FALSE))
