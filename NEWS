@@ -1,5 +1,21 @@
 # HeatStressR NEWS
 
+## 3.1.0 — 2026-11-30
+
+* Changed the package license from GPL-3 to MIT, following upstream HeatStress's
+  November 2026 license change. Original author attribution and applicable
+  third-party notices are retained.
+* Added `wind_at_height()`, an explicit standalone wind-height conversion
+  utility (power law and neutral log-law), as preprocessing upstream of all
+  heat-stress methods. No implicit conversion or inference of input wind
+  heights was introduced anywhere else in the package.
+* Added `wind_2m_liljegren()`, a compatibility estimator reproducing the
+  original Liljegren v1.1 SRDT stability-class lookup and 2 m power-law
+  estimate, including rural/urban exponents and the 0.13 m/s estimated-speed
+  floor. Wind already measured at 2 m passes through with the stability
+  inputs omitted. Estimates match the retained C reference at class
+  boundaries within float tolerance.
+
 ## 3.0.0 — 2026-10-09
 
 * Added canonical snake_case index APIs, registry-driven method discovery and
@@ -25,7 +41,8 @@
 * Isolated all deprecated 2.x endpoints and legacy argument translations in
   R/compat-v2.R, with once-per-session warnings and a v4 removal manifest.
 * Removed attach-time networking, duplicate master metadata and assertthat.
-  Minimum supported R is now 4.1. Historical author and GPL-3 notices remain.
+  Minimum supported R is now 4.1. Historical author and GPL-3 notices were
+  retained in that release.
 * Added a v3 migration guide, independent reference fixtures, boundary/input
   matrices, deprecation/core-independence checks and canonical benchmarks.
 

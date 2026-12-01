@@ -4,5 +4,5 @@
 ^\.github$
 ^cran-comments\.md$
 ^CITATION\.cff$
-^LICENSE$
+^LICENSE\.md$
 ^tools$

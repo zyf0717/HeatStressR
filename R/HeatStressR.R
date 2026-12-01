@@ -17,10 +17,12 @@
 #'   model is not a bitwise port of the original Liljegren program. Validated
 #'   component temperatures are retained when another component fails.
 #'
-#'   HeatStressR is a GPL-3 fork of HeatStress. Ana Casanueva authored the
+#'   HeatStressR is an MIT-licensed fork of HeatStress. Ana Casanueva authored the
 #'   original package and R translation; Yifei Zheng maintains this fork.
 #'   Historical contributions and attribution are retained. The fork is not
 #'   affiliated with the original project or its authors.
+#'   The MIT license follows the
+#'   [upstream license change](https://github.com/anacv/HeatStress/commit/fc752c2c992b7d7e5e1948bf220a77337bf24e67).
 #'
 #'   Deprecated 2.x adapters preserve signatures and return shapes while
 #'   applying documented scientific corrections. Removal is planned no earlier

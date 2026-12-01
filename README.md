@@ -8,10 +8,13 @@ observations. Version 3 introduces canonical snake_case endpoints, one method
 registry, common validation and diagnostics, Romps thermodynamic wet bulb,
 and the simplified 2026 Lu Heat Index.
 
-HeatStressR is an independently maintained GPL-3 fork of
+HeatStressR is an independently maintained MIT-licensed fork of
 [HeatStress at `f77a263`](https://github.com/anacv/HeatStress/tree/f77a263ba6820a79b7092518ff4376c787ac45b2).
 Ana Casanueva wrote the original package and R translation; Yifei Zheng
 maintains this fork. It is not affiliated with the original project or authors.
+The MIT license follows [upstream's November 2026 license change](https://github.com/anacv/HeatStress/commit/fc752c2c992b7d7e5e1948bf220a77337bf24e67).
+See [LICENSE.md](LICENSE.md) for the package license and
+[COPYRIGHTS](inst/COPYRIGHTS) for incorporated third-party material.
 
 Use `citation("HeatStressR")` for the package citation. Please also cite the
 original methodological reference for each heat-stress method used; see the
@@ -74,15 +77,20 @@ indoor simplified WBGT formulas also represent different approximations.
 
 The existing vectorized R heat-balance solver remains the implementation,
 with automatic scalar fallback and optional PSOCK workers. Wind must be at
-2 m; adjust other heights externally. Supply timestamps as instants and
+2 m; convert other heights explicitly upstream with `wind_at_height()`
+(general power-law or neutral log-law) or `wind_2m_liljegren()` (original
+SRDT stability-class estimator). Supply timestamps as instants and
 align interval data before calculation.
 
 ```r
+# Convert 10 m wind to the 2 m contract with an explicit method.
+u2 <- wind_at_height(c(2.5, 3.2), from_height_m = 10,
+                     method = "neutral_log", roughness_length_m = 0.1)
 time <- as.POSIXct(
   c("2024-06-01 12:00:00", "2024-06-01 13:00:00"), tz = "UTC"
 )
 wbgt <- wbgt_liljegren(
-  tas = c(30, 31), dewp = c(22, 22.5), wind = c(1.5, 2),
+  tas = c(30, 31), dewp = c(22, 22.5), wind = u2,
   radiation = c(700, 750), time = time, lon = 0, lat = 15,
   direct_fraction = c(0.6, 0.8)
 )
