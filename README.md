@@ -13,8 +13,8 @@ HeatStressR is an independently maintained MIT-licensed fork of
 Ana Casanueva wrote the original package and R translation; Yifei Zheng
 maintains this fork. It is not affiliated with the original project or authors.
 The MIT license follows [upstream's November 2026 license change](https://github.com/anacv/HeatStress/commit/fc752c2c992b7d7e5e1948bf220a77337bf24e67).
-See [LICENSE.md](LICENSE.md) for the package license and
-[COPYRIGHTS](inst/COPYRIGHTS) for incorporated third-party material.
+The copyright holders are listed in `LICENSE`. Third-party notices are in
+`inst/COPYRIGHTS`.
 
 Use `citation("HeatStressR")` for the package citation. Please also cite the
 original methodological reference for each heat-stress method used; see the
