@@ -15,6 +15,9 @@
   floor. Wind already measured at 2 m passes through with the stability
   inputs omitted. Estimates match the retained C reference at class
   boundaries within float tolerance.
+* Removed the bundled Salamanca example datasets `data_obs`,
+  `data_wbgt.Bernard`, `data_wbgt.Liljegren`, and `data_wbt.Stull`.
+  Supply your own observations to the calculation functions.
 
 ## 3.0.0 — 2026-10-09
 

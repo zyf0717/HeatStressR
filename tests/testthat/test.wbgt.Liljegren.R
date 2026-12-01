@@ -7,20 +7,16 @@
 ###################################################################
 library("HeatStressR")
 
-test_that("wbgt.Liljegren retains the fork regression fixture",{
-  data("data_obs", envir = environment())
-  tas <- data_obs$tasmean
-  hurs <- data_obs$hurs
-  dewp <- data_obs$dewp
-  wind <- data_obs$wind
-  solar <- data_obs$solar
-  dates <- data_obs$Dates
-  rows <- c(31, 40, 50)
-  result <- wbgt.Liljegren(tas[rows], dewp[rows], wind[rows], solar[rows],
-    dates[rows], -5.66, 40.96, solar_time = "date_noon")
+test_that("wbgt.Liljegren preserves date-noon results for synthetic observations", {
+  result <- suppressWarnings(wbgt.Liljegren(
+    tas = c(20, 30, 36), dewp = c(10, 20, 24), wind = c(0.2, 1, 3),
+    radiation = c(250, 650, 850),
+    dates = as.Date(c("2024-03-20", "2024-06-21", "2024-09-22")),
+    lon = 0, lat = 40, solar_time = "date_noon"
+  ))
 
-  expect_equal(result$data, c(13.85860, 22.40398, 18.55820), tolerance = 1e-4)
-  expect_equal(result$Tnwb, c(12.12177, 18.79590, 15.88365), tolerance = 1e-4)
-  expect_equal(result$Tg, c(18.66679, 32.93427, 26.29825), tolerance = 1e-4)
-  
+  # Reference results generated with HeatStressR at commit 71a0983.
+  expect_equal(result$data, c(19.558403, 29.260841, 33.378346), tolerance = 1e-4)
+  expect_equal(result$Tnwb, c(17.158323, 25.060823, 28.431539), tolerance = 1e-4)
+  expect_equal(result$Tg, c(27.737882, 43.591323, 49.381342), tolerance = 1e-4)
 })
