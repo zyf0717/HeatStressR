@@ -1,5 +1,12 @@
 # HeatStressR NEWS
 
+## 3.1.1 — 2026-12-01
+
+* Removed the bundled Salamanca example datasets `data_obs`,
+  `data_wbgt.Bernard`, `data_wbgt.Liljegren`, and `data_wbt.Stull`.
+  Supply your own observations to the calculation functions.
+* Fixed the README license references for the source package.
+
 ## 3.1.0 — 2026-11-30
 
 * Changed the package license from GPL-3 to MIT, following upstream HeatStress's
@@ -15,9 +22,6 @@
   floor. Wind already measured at 2 m passes through with the stability
   inputs omitted. Estimates match the retained C reference at class
   boundaries within float tolerance.
-* Removed the bundled Salamanca example datasets `data_obs`,
-  `data_wbgt.Bernard`, `data_wbgt.Liljegren`, and `data_wbt.Stull`.
-  Supply your own observations to the calculation functions.
 
 ## 3.0.0 — 2026-10-09
 
