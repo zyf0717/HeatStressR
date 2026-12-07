@@ -2,22 +2,26 @@
 % Please edit documentation in R/h_evap.R
 \name{h_evap}
 \alias{h_evap}
-\title{Calculate the heat of evaporation, J/(kg K).}
+\title{Latent heat of evaporation of water}
 \usage{
 h_evap(Tk)
 }
 \arguments{
-\item{Tk}{value of air temperature in Kelvin.}
+\item{Tk}{Wick temperature in kelvin.}
 }
 \value{
-Heat of evaporation, J/(kg K).
+Specific latent heat of evaporation in J/kg.
 }
 \description{
-Calculate the heat of evaporation, J/(kg K), for temperature in the range 283-313 K.
+Linear approximation over 283.15 to 313.15 K (10 to 40 degrees Celsius).
 }
 \details{
-Reference: Van Wylen and Sonntag, Table A.1.1
+The approximation retains the Liljegren fit's 313.15 K anchor
+and corrects its slope to -2370 J/(kg K). The original fit cites
+Van Wylen and Sonntag, Table A.1.1. See also
+\href{https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf}{NISTIR 5078, Table 1}.
 }
 \author{
-Ana Casanueva (05.01.2017).
+Ana Casanueva (original R implementation, 2017).
+Yifei Zheng (latent-heat slope correction, 2026).
 }
