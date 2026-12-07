@@ -5,7 +5,8 @@
 #' @param Tk Wick temperature in kelvin.
 #' @return Specific latent heat of evaporation in J/kg.
 #'
-#' @author Ana Casanueva (05.01.2017).
+#' @author Ana Casanueva (original R implementation, 2017).
+#'   Yifei Zheng (latent-heat slope correction, 2026).
 #' @details The approximation retains the Liljegren fit's 313.15 K anchor
 #'   and corrects its slope to -2370 J/(kg K). The original fit cites
 #'   Van Wylen and Sonntag, Table A.1.1. See also

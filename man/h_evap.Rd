@@ -22,5 +22,6 @@ Van Wylen and Sonntag, Table A.1.1. See also
 \href{https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf}{NISTIR 5078, Table 1}.
 }
 \author{
-Ana Casanueva (05.01.2017).
+Ana Casanueva (original R implementation, 2017).
+Yifei Zheng (latent-heat slope correction, 2026).
 }
