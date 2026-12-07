@@ -1,6 +1,6 @@
 # HeatStressR NEWS
 
-## Unreleased
+## 3.1.2 — 2026-12-07
 
 * Corrected the sign of the latent-heat slope inherited from Liljegren's C
   implementation. This changes natural wet-bulb temperature and WBGT results
