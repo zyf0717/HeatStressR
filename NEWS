@@ -1,5 +1,11 @@
 # HeatStressR NEWS
 
+## Unreleased
+
+* Corrected the sign of the latent-heat slope inherited from Liljegren's C
+  implementation. This changes natural wet-bulb temperature and WBGT results
+  from `wbgt_liljegren()`, including through its legacy adapters (#19).
+
 ## 3.1.1 — 2026-12-01
 
 * Removed the bundled Salamanca example datasets `data_obs`,
